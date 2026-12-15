@@ -707,8 +707,8 @@ impl RedfishHttpClient {
     }
 }
 
-fn truncate(s: &str, len: usize) -> &str {
-    &s[..len.min(s.len())]
+fn truncate(s: &str, n: usize) -> &str {
+    &s[..s.floor_char_boundary(n)]
 }
 
 #[test]
@@ -717,4 +717,9 @@ fn test_truncate() {
 
     let big = "a".repeat(2000);
     assert_eq!(truncate(&big, 1500).len(), 1500);
+    assert_eq!(truncate("a\u{e9}z", 2), "a");
+    assert_eq!(truncate("\u{e9}", 0), "");
+    assert_eq!(truncate("a\u{e9}z", usize::MAX), "a\u{e9}z");
+    assert_eq!(truncate("\u{1f600}x", 3), "");
+    assert_eq!(truncate("\u{1f600}x", 4), "\u{1f600}");
 }
