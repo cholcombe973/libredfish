@@ -126,6 +126,14 @@ pub struct RedfishClientPool {
 }
 
 impl RedfishClientPool {
+    /// Creates a pool using an existing HTTP client.
+    ///
+    /// The caller controls TLS trust, redirects, proxies, interface binding, and
+    /// timeouts. These settings are not changed by the pool.
+    pub fn from_http_client(http_client: HttpClient) -> Self {
+        Self { http_client }
+    }
+
     /// Returns Builder for configuring a Redfish HTTP connection pool
     pub fn builder() -> RedfishClientPoolBuilder {
         RedfishClientPoolBuilder {
